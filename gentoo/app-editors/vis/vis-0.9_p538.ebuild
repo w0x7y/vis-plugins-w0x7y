@@ -16,7 +16,7 @@ S="${WORKDIR}/vis-${VIS_COMMIT}"
 KEYWORDS="amd64 arm ~arm64 ~riscv x86"
 
 DESCRIPTION="Modern, legacy free, simple yet efficient vim-like editor, with win:text_pos"
-HOMEPAGE="https://github.com/martanne/vis https://github.com/w0x7y/vis-plugins"
+HOMEPAGE="https://github.com/martanne/vis https://github.com/w0x7y/vis-plugins-w0x7y"
 LICENSE="ISC MIT"
 SLOT="0"
 IUSE="+acl +lua +ncurses selinux test tre"

@@ -1,4 +1,4 @@
-# vis-plugins
+# vis-plugins-w0x7y
 
 my [vis](https://github.com/martanne/vis) plugins in one place. each plugin lives in its own repository and works standalone on any vis setup
 
@@ -19,9 +19,9 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 clone everything at once:
 
 ```sh
-git clone --recurse-submodules https://github.com/w0x7y/vis-plugins
-make -C vis-plugins # builds vis-treesitter/ts.so
-cp -r vis-plugins/vis-* ~/.config/vis/plugins/
+git clone --recurse-submodules https://github.com/w0x7y/vis-plugins-w0x7y
+make -C vis-plugins-w0x7y # builds vis-treesitter/ts.so
+cp -r vis-plugins-w0x7y/vis-* ~/.config/vis/plugins/
 ```
 
 or clone only the plugin you want from its own repo above. each plugin's `README.md` has its requirements and `visrc.lua` options
@@ -31,14 +31,14 @@ or clone only the plugin you want from its own repo above. each plugin's `README
 vis-gitsigns' thin bar and blame, vis-indent-guides, vis-cmp and vis-peek draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build
 
 ```sh
-cd vis-plugins/pkgbuild && makepkg -si
+cd vis-plugins-w0x7y/pkgbuild && makepkg -si
 ```
 
 on gentoo, [`gentoo/`](gentoo/) is an overlay with the same build as `app-editors/vis::w0x7y`, on ::gentoo's vis ebuild. mask `app-editors/vis::gentoo` so an update won't swap it back
 
 ```sh
 echo 'app-editors/vis::gentoo' > /etc/portage/package.mask/vis
-printf '[w0x7y]\nlocation = %s\n' "$PWD/vis-plugins/gentoo" > /etc/portage/repos.conf/w0x7y.conf
+printf '[w0x7y]\nlocation = %s\n' "$PWD/vis-plugins-w0x7y/gentoo" > /etc/portage/repos.conf/w0x7y.conf
 emerge app-editors/vis::w0x7y
 ```
 

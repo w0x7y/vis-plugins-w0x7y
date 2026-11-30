@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 # ::gentoo's vis-0.9-r2 at upstream commit VIS_COMMIT (v0.9 + 538 commits, arch's 0.9.r538),
-# plus vis-gitsigns' patch for win:text_pos and vis-cursor's, which sends each frame as one
+# plus vis-gitsigns' patch for win:text_pos and vis-cursorshape's, which sends each frame as one
 # synchronized update. termkey and the tests are in the tree there
 
 EAPI=8

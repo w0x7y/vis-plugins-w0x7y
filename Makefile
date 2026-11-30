@@ -1,7 +1,7 @@
 all:
-	$(MAKE) -C vis-treesitter
+	$(MAKE) -C vis-ts-highlight
 
 clean:
-	$(MAKE) -C vis-treesitter clean
+	$(MAKE) -C vis-ts-highlight clean
 
 .PHONY: all clean

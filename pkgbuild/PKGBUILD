@@ -1,6 +1,6 @@
 # vis with win:text_pos, which vis-gitsigns, vis-indent-guides and end-of-line text draw with,
-# and each frame sent as one synchronized update, so vis-cursor's cursor doesn't flicker.
-# arch's vis package at the same commit, plus vis-gitsigns' and vis-cursor's patches.
+# and each frame sent as one synchronized update, so vis-cursorshape's cursor doesn't flicker.
+# arch's vis package at the same commit, plus vis-gitsigns' and vis-cursorshape's patches.
 # replaces vis and keeps arch's vis-lexers. build and install: makepkg -si
 pkgname=vis-text-pos
 _commit='bfef30aa995b3c8b8c9953da9d29f437ae255d1e'

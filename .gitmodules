@@ -22,3 +22,6 @@
 [submodule "vis-cmp"]
 	path = vis-cmp
 	url = https://github.com/w0x7y/vis-cmp.git
+[submodule "vis-peek"]
+	path = vis-peek
+	url = https://github.com/w0x7y/vis-peek.git

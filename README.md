@@ -11,7 +11,8 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 ~ [vis-oil](https://github.com/w0x7y/vis-oil) — edit a folder like a buffer, a port of [oil.nvim](https://github.com/stevearc/oil.nvim)\
 ~ [vis-smartindent](https://github.com/w0x7y/vis-smartindent) — smart indentation while typing: indents after a line that opens a block, splits `{|}` over three lines and dedents closing brackets and words like `end`\
 ~ [vis-indent-guides](https://github.com/w0x7y/vis-indent-guides) — a `│` at each indent level, like indent-blankline.nvim\
-~ [vis-cmp](https://github.com/w0x7y/vis-cmp) — a completion menu, like blink.cmp: language server, path and buffer completions fuzzy-matched as you type, each kind in its theme color, with a docs panel
+~ [vis-cmp](https://github.com/w0x7y/vis-cmp) — a completion menu, like blink.cmp: language server, path and buffer completions fuzzy-matched as you type, each kind in its theme color, with a docs panel\
+~ [vis-peek](https://github.com/w0x7y/vis-peek) — `K` on a name shows its definition in a popup: a function's source, the line that creates a variable
 
 ### install
 
@@ -27,7 +28,7 @@ or clone only the plugin you want from its own repo above. each plugin's `README
 
 ### patched vis
 
-vis-gitsigns' thin bar and blame, vis-indent-guides and vis-cmp draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build
+vis-gitsigns' thin bar and blame, vis-indent-guides, vis-cmp and vis-peek draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build
 
 ```sh
 cd vis-plugins/pkgbuild && makepkg -si
@@ -52,6 +53,7 @@ vis-oil/               folder editing buffer
 vis-smartindent/       smart indentation while typing
 vis-indent-guides/     indent guides
 vis-cmp/               completion menu
+vis-peek/              definition popup
 pkgbuild/              vis with win:text_pos, as an arch package
 gentoo/                vis with win:text_pos, as a gentoo overlay
 Makefile               builds vis-treesitter/ts.so

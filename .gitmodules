@@ -10,9 +10,9 @@
 [submodule "vis-cursorshape"]
 	path = vis-cursorshape
 	url = https://github.com/w0x7y/vis-cursorshape.git
-[submodule "vis-oil"]
-	path = vis-oil
-	url = https://github.com/w0x7y/vis-oil.git
+[submodule "vis-diredit"]
+	path = vis-diredit
+	url = https://github.com/w0x7y/vis-diredit.git
 [submodule "vis-smartindent"]
 	path = vis-smartindent
 	url = https://github.com/w0x7y/vis-smartindent.git

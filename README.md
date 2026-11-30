@@ -32,6 +32,14 @@ vis-gitsigns' thin bar and blame, and vis-indent-guides, draw with `win:text_pos
 cd vis-plugins/pkgbuild && makepkg -si
 ```
 
+on gentoo, [`gentoo/`](gentoo/) is an overlay with the same build as `app-editors/vis::w0x7y`, on ::gentoo's vis ebuild. mask `app-editors/vis::gentoo` so an update won't swap it back
+
+```sh
+echo 'app-editors/vis::gentoo' > /etc/portage/package.mask/vis
+printf '[w0x7y]\nlocation = %s\n' "$PWD/vis-plugins/gentoo" > /etc/portage/repos.conf/w0x7y.conf
+emerge app-editors/vis::w0x7y
+```
+
 ### layout
 
 ```text
@@ -43,6 +51,7 @@ vis-oil/               folder editing buffer
 vis-smartindent/       smart indentation while typing
 vis-indent-guides/     indent guides
 pkgbuild/              vis with win:text_pos, as an arch package
+gentoo/                vis with win:text_pos, as a gentoo overlay
 Makefile               builds vis-treesitter/ts.so
 LICENSE                mit
 ```

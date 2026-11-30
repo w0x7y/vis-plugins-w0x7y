@@ -6,10 +6,11 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 
 ~ [vis-treesitter](https://github.com/w0x7y/vis-treesitter) — tree-sitter syntax highlighting using compiled `.so` parsers and `highlights.scm` queries (reuses neovim's if installed), falling back to lpeg\
 ~ [vis-semantic-tokens](https://github.com/w0x7y/vis-semantic-tokens) — lsp semantic token highlighting layered over lpeg or vis-treesitter, hooks into any `vis-lspc` setup without patching it\
-~ [vis-gitsigns](https://github.com/w0x7y/vis-gitsigns) — git diff signs against the index in the line numbers (`number`, `bar`, `background` or `sign`, a gitsigns.nvim-style bar before them), updated as you type. ships a small vis patch for a thin `┃` bar\
+~ [vis-gitsigns](https://github.com/w0x7y/vis-gitsigns) — git diff signs against the index in the line numbers (`number`, `bar`, `background` or `sign`, a gitsigns.nvim-style bar before them), updated as you type, and the cursor line's blame after its end. ships the vis patch below\
 ~ [vis-cursor](https://github.com/w0x7y/vis-cursor) — mode-dependent terminal cursor shapes (block, bar, underline), like neovim\
 ~ [vis-oil](https://github.com/w0x7y/vis-oil) — edit a folder like a buffer, a port of [oil.nvim](https://github.com/stevearc/oil.nvim)\
-~ [vis-smartindent](https://github.com/w0x7y/vis-smartindent) — smart indentation while typing: indents after a line that opens a block, splits `{|}` over three lines and dedents closing brackets and words like `end`
+~ [vis-smartindent](https://github.com/w0x7y/vis-smartindent) — smart indentation while typing: indents after a line that opens a block, splits `{|}` over three lines and dedents closing brackets and words like `end`\
+~ [vis-indent-guides](https://github.com/w0x7y/vis-indent-guides) — a `│` at each indent level, like indent-blankline.nvim
 
 ### install
 
@@ -23,6 +24,14 @@ cp -r vis-plugins/vis-* ~/.config/vis/plugins/
 
 or clone only the plugin you want from its own repo above. each plugin's `README.md` has its requirements and `visrc.lua` options
 
+### patched vis
+
+vis-gitsigns' thin bar and blame, and vis-indent-guides, draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build
+
+```sh
+cd vis-plugins/pkgbuild && makepkg -si
+```
+
 ### layout
 
 ```text
@@ -32,6 +41,8 @@ vis-gitsigns/          git signs in the gutter
 vis-cursor/            cursor shapes by mode
 vis-oil/               folder editing buffer
 vis-smartindent/       smart indentation while typing
+vis-indent-guides/     indent guides
+pkgbuild/              vis with win:text_pos, as an arch package
 Makefile               builds vis-treesitter/ts.so
 LICENSE                mit
 ```

@@ -16,3 +16,6 @@
 [submodule "vis-smartindent"]
 	path = vis-smartindent
 	url = https://github.com/w0x7y/vis-smartindent.git
+[submodule "vis-indent-guides"]
+	path = vis-indent-guides
+	url = https://github.com/w0x7y/vis-indent-guides.git

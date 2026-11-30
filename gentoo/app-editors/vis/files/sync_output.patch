@@ -1,0 +1,22 @@
+diff --git a/ui-terminal-curses.c b/ui-terminal-curses.c
+index 2109026..a6b6924 100644
+--- a/ui-terminal-curses.c
++++ b/ui-terminal-curses.c
+@@ -219,8 +219,16 @@ static void ui_term_backend_blit(Ui *tui) {
+ 	}
+ 	move(tui->cur_row, tui->cur_col);
+ 	wnoutrefresh(stdscr);
+-	if (tui->doupdate)
++	if (tui->doupdate) {
++		/* One synchronized update (DEC mode 2026): curses writes a frame in many
++		 * pieces, and a terminal painting between them shows half a frame, with a
++		 * visible cursor wherever curses was drawing. Others ignore the mode */
++		fputs("\033[?2026h", stderr);
++		fflush(stderr);
+ 		doupdate();
++		fputs("\033[?2026l", stderr);
++		fflush(stderr);
++	}
+ }
+ 
+ static void ui_term_backend_clear(Ui *tui) {

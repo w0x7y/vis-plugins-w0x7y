@@ -16,15 +16,64 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 
 ### install
 
-clone everything at once:
+#### with vis-plug
+
+add the plugins you want to your existing [vis-plug](https://github.com/erf/vis-plug) list in `visrc.lua`
+
+```lua
+{ "w0x7y/vis-ts-highlight" },
+{ "w0x7y/vis-semantic-tokens" },
+{ "w0x7y/vis-gitsigns" },
+{ "w0x7y/vis-cursorshape" },
+{ "w0x7y/vis-diredit" },
+{ "w0x7y/vis-smartindent" },
+{ "w0x7y/vis-indent-guides" },
+{ "w0x7y/vis-cmp" },
+{ "w0x7y/vis-peek" },
+```
+
+run `:plug-install`. if you picked vis-ts-highlight, build its native module in the checkout before restarting vis
+
+```sh
+PLUG_HOME="${VIS_PLUG_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/vis-plug}"
+make -C "$PLUG_HOME/plugins/vis-ts-highlight"
+```
+
+use the path you set with `plug.path()` if it differs from the one above.
+
+#### manual install
+
+you can also clone and load the plugins directly, as in the [previous dotfiles config](https://github.com/w0x7y/w0x7y.dots/tree/6f5de140db4a1f3c9d737494492472a54cd347ec/vis). to install the collection at once, run
 
 ```sh
 git clone --recurse-submodules https://github.com/w0x7y/vis-plugins-w0x7y
 make -C vis-plugins-w0x7y # builds vis-ts-highlight/ts.so
-cp -r vis-plugins-w0x7y/vis-* ~/.config/vis/plugins/
+VIS_PLUGIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/vis/plugins"
+mkdir -p "$VIS_PLUGIN_DIR"
+cp -R vis-plugins-w0x7y/vis-* "$VIS_PLUGIN_DIR/"
 ```
 
-or clone only the plugin you want from its own repo above. each plugin's `README.md` has its requirements and `visrc.lua` options
+or clone only the repos you want into that directory. add the corresponding lines to `visrc.lua` after `require("vis")`
+
+```lua
+require("plugins/vis-ts-highlight")
+require("plugins/vis-semantic-tokens")
+require("plugins/vis-gitsigns")
+require("plugins/vis-cursorshape")
+require("plugins/vis-diredit")
+require("plugins/vis-smartindent")
+require("plugins/vis-indent-guides")
+require("plugins/vis-cmp")
+require("plugins/vis-peek")
+```
+
+if you clone vis-ts-highlight on its own, run `make -C "$VIS_PLUGIN_DIR/vis-ts-highlight"` before starting vis.
+
+#### setup for either method
+
+- load and configure vis-lspc before vis-cmp and vis-peek so their keybindings take precedence. vis-semantic-tokens and vis-peek use vis-lspc and a language server. vis-cmp uses them for lsp completions.
+- bind `require("plugins/vis-diredit").open_parent` to the key you want after the plugin loads. vis-diredit uses `vis-menu`.
+- see the individual readmes for settings and the [patched build](#patched-vis) below for features that use `win:text_pos`.
 
 ### patched vis
 

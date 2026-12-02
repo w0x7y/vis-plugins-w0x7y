@@ -6,7 +6,7 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 
 ~ [vis-ts-highlight](https://github.com/w0x7y/vis-ts-highlight) — tree-sitter syntax highlighting using compiled `.so` parsers and `highlights.scm` queries (reuses neovim's if installed), falling back to lpeg\
 ~ [vis-semantic-tokens](https://github.com/w0x7y/vis-semantic-tokens) — lsp semantic token highlighting layered over lpeg or vis-ts-highlight, hooks into any `vis-lspc` setup without patching it\
-~ [vis-gitsigns](https://github.com/w0x7y/vis-gitsigns) — git diff signs against the index in the line numbers (`number`, `bar`, `background` or `sign`, a gitsigns.nvim-style bar before them), updated as you type, and the cursor line's blame after its end. ships the vis patch below\
+~ [vis-gitsigns](https://github.com/w0x7y/vis-gitsigns) — git diff signs against the index in the line numbers (`number`, `bar` or `background`), updated as you type, and the cursor line's blame after its end. ships the vis patch below\
 ~ [vis-cursorshape](https://github.com/w0x7y/vis-cursorshape) — mode-dependent terminal cursor shapes (block, bar, underline), like neovim. ships the second vis patch below\
 ~ [vis-diredit](https://github.com/w0x7y/vis-diredit) — edit a folder like a buffer, a port of [oil.nvim](https://github.com/stevearc/oil.nvim)\
 ~ [vis-smartindent](https://github.com/w0x7y/vis-smartindent) — smart indentation while typing: indents after a line that opens a block, splits `{|}` over three lines and dedents closing brackets and words like `end`\
@@ -82,7 +82,7 @@ if you clone vis-ts-highlight on its own, run `make -C "$VIS_PLUGIN_DIR/vis-ts-h
 
 on stock vis, vis-indent-guides shades cells (with configurable background color and opacity), vis-cmp opens `fzf` (falling back to `vis-menu`) on `<C-space>`, and vis-peek opens a syntax-highlighted preview split.
 
-vis-gitsigns' thin bar and blame, vis-indent-guides' glyphs, and the vis-cmp and vis-peek popups draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build. both builds also take [vis-cursorshape's patch](vis-cursorshape/patches/sync_output.patch), which sends each frame as one synchronized update so the cursor doesn't flicker through the line numbers
+vis-gitsigns' blame, vis-indent-guides' glyphs, and the vis-cmp and vis-peek popups draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build. both builds also take [vis-cursorshape's patch](vis-cursorshape/patches/sync_output.patch), which sends each frame as one synchronized update so the cursor doesn't flicker through the line numbers
 
 ```sh
 cd vis-plugins-w0x7y/pkgbuild && makepkg -si
@@ -101,7 +101,7 @@ emerge app-editors/vis::w0x7y
 ```text
 vis-ts-highlight/      tree-sitter syntax highlighting
 vis-semantic-tokens/   lsp semantic tokens for vis-lspc
-vis-gitsigns/          git signs in the gutter
+vis-gitsigns/          git signs in the line numbers
 vis-cursorshape/       cursor shapes by mode
 vis-diredit/           folder editing buffer
 vis-smartindent/       smart indentation while typing

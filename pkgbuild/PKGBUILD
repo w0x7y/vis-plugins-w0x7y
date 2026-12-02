@@ -23,7 +23,7 @@ source=("git+https://github.com/martanne/vis.git#commit=${_commit}"
         'text_pos.patch'
         'sync_output.patch')
 sha256sums=('cff44b38a9bf416417d39710c479f34687263def25bca751a25bbb70e5fe7758'
-            '051ebfc387f95cdcbb094db4a4c212f3271f7be37531bbe774f10c49ded81b89'
+            '8bfbaebe13866a09787ae88d3ce4b91c0f13432e64cab58cc4452340131ed1c1'
             '4964aa4a3a7e88847e4696987498d20accc3ac584dc60e7c25584e1349301f57')
 
 prepare() {

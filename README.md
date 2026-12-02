@@ -77,7 +77,7 @@ if you clone vis-ts-highlight on its own, run `make -C "$VIS_PLUGIN_DIR/vis-ts-h
 
 ### patched vis
 
-on stock vis, vis-indent-guides shades cells, vis-cmp opens `vis-menu` on `<C-space>`, and vis-peek opens a preview split.
+on stock vis, vis-indent-guides shades cells (with configurable background color and opacity), vis-cmp opens `fzf` (falling back to `vis-menu`) on `<C-space>`, and vis-peek opens a syntax-highlighted preview split.
 
 vis-gitsigns' thin bar and blame, vis-indent-guides' glyphs, and the vis-cmp and vis-peek popups draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build. both builds also take [vis-cursorshape's patch](vis-cursorshape/patches/sync_output.patch), which sends each frame as one synchronized update so the cursor doesn't flicker through the line numbers
 

@@ -25,3 +25,6 @@
 [submodule "vis-peek"]
 	path = vis-peek
 	url = https://github.com/w0x7y/vis-peek.git
+[submodule "vis-statusbar"]
+	path = vis-statusbar
+	url = https://github.com/w0x7y/vis-statusbar.git

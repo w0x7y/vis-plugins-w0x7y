@@ -12,7 +12,8 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 ~ [vis-smartindent](https://github.com/w0x7y/vis-smartindent) — smart indentation while typing: indents after a line that opens a block, splits `{|}` over three lines and dedents closing brackets and words like `end`\
 ~ [vis-indent-guides](https://github.com/w0x7y/vis-indent-guides) — a `│` at each indent level, like indent-blankline.nvim\
 ~ [vis-cmp](https://github.com/w0x7y/vis-cmp) — a completion menu, like blink.cmp: language server, path and buffer completions fuzzy-matched as you type, each kind in its theme color, with a docs panel\
-~ [vis-peek](https://github.com/w0x7y/vis-peek) — `K` on a name shows its definition in a popup: a function's source, the line that creates a variable
+~ [vis-peek](https://github.com/w0x7y/vis-peek) — `K` on a name shows its definition in a popup: a function's source, the line that creates a variable\
+~ [vis-statusbar](https://github.com/w0x7y/vis-statusbar) - hide, blank, or restyle inactive splits' status bars as focus moves
 
 ### install
 
@@ -30,6 +31,7 @@ add the plugins you want to your existing [vis-plug](https://github.com/erf/vis-
 { "w0x7y/vis-indent-guides" },
 { "w0x7y/vis-cmp" },
 { "w0x7y/vis-peek" },
+{ "w0x7y/vis-statusbar" },
 ```
 
 run `:plug-install`. if you picked vis-ts-highlight, build its native module in the checkout before restarting vis
@@ -65,6 +67,7 @@ require("plugins/vis-smartindent")
 require("plugins/vis-indent-guides")
 require("plugins/vis-cmp")
 require("plugins/vis-peek")
+require("plugins/vis-statusbar")
 ```
 
 if you clone vis-ts-highlight on its own, run `make -C "$VIS_PLUGIN_DIR/vis-ts-highlight"` before starting vis.
@@ -105,6 +108,7 @@ vis-smartindent/       smart indentation while typing
 vis-indent-guides/     indent guides
 vis-cmp/               completion menu
 vis-peek/              definition popup
+vis-statusbar/         active-window status bar control
 pkgbuild/              vis with both patches, as an arch package
 gentoo/                vis with both patches, as a gentoo overlay
 Makefile               builds vis-ts-highlight/ts.so

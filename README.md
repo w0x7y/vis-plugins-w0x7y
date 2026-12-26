@@ -13,7 +13,8 @@ my [vis](https://github.com/martanne/vis) plugins in one place. each plugin live
 ~ [vis-indent-guides](https://github.com/w0x7y/vis-indent-guides) — a `│` at each indent level, like indent-blankline.nvim\
 ~ [vis-cmp](https://github.com/w0x7y/vis-cmp) — a completion menu, like blink.cmp: language server, path and buffer completions fuzzy-matched as you type, each kind in its theme color, with a docs panel\
 ~ [vis-peek](https://github.com/w0x7y/vis-peek) — `K` on a name shows its definition in a popup: a function's source, the line that creates a variable\
-~ [vis-statusbar](https://github.com/w0x7y/vis-statusbar) - hide, blank, or restyle inactive splits' status bars as focus moves
+~ [vis-statusbar](https://github.com/w0x7y/vis-statusbar) - hide, blank, or restyle inactive splits' status bars as focus moves\
+~ [vis-lazygit](https://github.com/w0x7y/vis-lazygit): lazygit inside vis, floating over your buffer with `win:text_pos`, or in a tmux popup or fullscreen on stock vis
 
 ### install
 
@@ -32,13 +33,15 @@ add the plugins you want to your existing [vis-plug](https://github.com/erf/vis-
 { "w0x7y/vis-cmp" },
 { "w0x7y/vis-peek" },
 { "w0x7y/vis-statusbar" },
+{ "w0x7y/vis-lazygit" },
 ```
 
-run `:plug-install`. if you picked vis-ts-highlight, build its native module in the checkout before restarting vis
+run `:plug-install`. if you picked vis-ts-highlight or vis-lazygit (for the floating window), build their native helpers in the checkout before restarting vis
 
 ```sh
 PLUG_HOME="${VIS_PLUG_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/vis-plug}"
 make -C "$PLUG_HOME/plugins/vis-ts-highlight"
+make -C "$PLUG_HOME/plugins/vis-lazygit"
 ```
 
 use the path you set with `plug.path()` if it differs from the one above.
@@ -49,7 +52,7 @@ you can also clone and load the plugins directly, as in the [previous dotfiles c
 
 ```sh
 git clone --recurse-submodules https://github.com/w0x7y/vis-plugins-w0x7y
-make -C vis-plugins-w0x7y # builds vis-ts-highlight/ts.so
+make -C vis-plugins-w0x7y # builds vis-ts-highlight/ts.so and vis-lazygit/vis-lazygit-pty
 VIS_PLUGIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/vis/plugins"
 mkdir -p "$VIS_PLUGIN_DIR"
 cp -R vis-plugins-w0x7y/vis-* "$VIS_PLUGIN_DIR/"
@@ -68,9 +71,10 @@ require("plugins/vis-indent-guides")
 require("plugins/vis-cmp")
 require("plugins/vis-peek")
 require("plugins/vis-statusbar")
+require("plugins/vis-lazygit")
 ```
 
-if you clone vis-ts-highlight on its own, run `make -C "$VIS_PLUGIN_DIR/vis-ts-highlight"` before starting vis.
+if you clone vis-ts-highlight or vis-lazygit on their own, run `make` in their folders before starting vis (`vis-lazygit` skips `make` on stock vis).
 
 #### setup for either method
 
@@ -80,9 +84,9 @@ if you clone vis-ts-highlight on its own, run `make -C "$VIS_PLUGIN_DIR/vis-ts-h
 
 ### patched vis
 
-on stock vis, vis-indent-guides shades cells (with configurable background color and opacity), vis-cmp opens `fzf` (falling back to `vis-menu`) on `<C-space>`, and vis-peek opens a syntax-highlighted preview split.
+on stock vis, vis-indent-guides shades cells (with configurable background color and opacity), vis-cmp opens `fzf` (falling back to `vis-menu`) on `<C-space>`, vis-peek opens a syntax-highlighted preview split and vis-lazygit opens lazygit in a tmux popup or fullscreen via `:!`.
 
-vis-gitsigns' blame, vis-indent-guides' glyphs, and the vis-cmp and vis-peek popups draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build. both builds also take [vis-cursorshape's patch](vis-cursorshape/patches/sync_output.patch), which sends each frame as one synchronized update so the cursor doesn't flicker through the line numbers
+vis-gitsigns' blame, vis-indent-guides' glyphs, the vis-cmp and vis-peek popups and the vis-lazygit floating window draw with `win:text_pos`, which [vis-gitsigns' patch](vis-gitsigns/patches/text_pos.patch) adds to vis. on arch, [`pkgbuild/`](pkgbuild/PKGBUILD) builds the arch vis package with it as `vis-text-pos`, which replaces `vis` and keeps `vis-lexers`. pacman won't swap it back on an update, and its binary and `/usr/share/vis` come from one build. both builds also take [vis-cursorshape's patch](vis-cursorshape/patches/sync_output.patch), which sends each frame as one synchronized update so the cursor doesn't flicker through the line numbers
 
 ```sh
 cd vis-plugins-w0x7y/pkgbuild && makepkg -si
@@ -109,9 +113,10 @@ vis-indent-guides/     indent guides
 vis-cmp/               completion menu
 vis-peek/              definition popup
 vis-statusbar/         active-window status bar control
+vis-lazygit/           lazygit floating modal or fullscreen integration
 pkgbuild/              vis with both patches, as an arch package
 gentoo/                vis with both patches, as a gentoo overlay
-Makefile               builds vis-ts-highlight/ts.so
+Makefile               builds vis-ts-highlight/ts.so and vis-lazygit/vis-lazygit-pty
 LICENSE                mit
 ```
 

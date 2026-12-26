@@ -28,3 +28,6 @@
 [submodule "vis-statusbar"]
 	path = vis-statusbar
 	url = https://github.com/w0x7y/vis-statusbar.git
+[submodule "vis-lazygit"]
+	path = vis-lazygit
+	url = https://github.com/w0x7y/vis-lazygit.git
